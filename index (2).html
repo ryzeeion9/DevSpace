@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEVSPACE</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--bg:#090B18;--surf:#171A2B;--side:#151829;--card:#202438;--up:#292D43;--a:#A78BFA;--a2:#6366F1;--hi:#60A5FA;--tx:#F5F5FA;--mu:#9298AD;--bd:rgba(255,255,255,.07);color-scheme:dark}
+:root[data-theme=light]{--bg:#E9EAF6;--surf:#F7F7FC;--side:#F0F0F9;--card:#fff;--up:#ECEDF7;--a:#6D4FD8;--tx:#171A2B;--mu:#5B6178;--bd:rgba(20,20,60,.1);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--tx);height:100dvh;padding:18px;overflow:hidden}
+body:before{content:"";position:fixed;inset:-20%;background:radial-gradient(35% 40% at 20% 25%,#6d28d966,transparent),radial-gradient(35% 40% at 80% 75%,#2563eb55,transparent),radial-gradient(25% 30% at 75% 15%,#6366f140,transparent);animation:drift 24s ease-in-out infinite alternate;z-index:-1}
+@keyframes drift{to{transform:translate(4%,-3%)}}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{cursor:pointer;border:1px solid var(--bd);background:var(--up);border-radius:12px;padding:8px 13px;display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:inherit;transition:.2s}
+button:hover,.btn:hover{border-color:var(--a)}button:active{transform:scale(.97)}button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.pri{background:var(--a2);color:#fff;border-color:transparent}.danger{color:#f87171}.ico{padding:8px;background:transparent}
+svg{width:17px;height:17px;flex:none}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px 12px}
+#app{display:flex;height:100%;background:var(--surf);border:1px solid var(--bd);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px #0006}
+aside{width:240px;flex:none;background:var(--side);border-right:1px solid var(--bd);padding:16px 12px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;transition:width .22s,transform .22s}
+aside h4{font-size:11px;color:var(--mu);font-weight:600;margin:15px 10px 4px}
+.nav{border-color:transparent;background:none;width:100%;color:var(--mu);white-space:nowrap;flex:none}
+.nav.on{background:#a78bfa24;color:var(--tx)}.nav.on svg{color:var(--a)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.04em}.brand>svg{color:var(--a);width:24px;height:24px}.brand button{margin-left:auto}
+.mini aside{width:68px}.mini aside h4,.mini aside span,.mini .brand>svg{display:none}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header{display:flex;gap:8px;align-items:center;padding:13px 22px;border-bottom:1px solid var(--bd)}
+header h1{font-size:18px;margin-right:auto}
+#burger{display:none}
+#view{overflow-y:auto;padding:22px;flex:1}
+.in{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(7px)}}
+h2{font-size:27px;font-weight:600}h3{font-size:18px;margin:26px 0 12px}.mu{color:var(--mu)}small{font-size:12px;color:var(--mu)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}.box b{display:block;font-size:28px}.box>svg{color:var(--a)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.compact .grid{gap:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.22s}
+.card:hover{transform:translateY(-4px);border-color:#a78bfa88;box-shadow:0 16px 30px #0004}
+.thumb{height:135px;position:relative;overflow:hidden;cursor:pointer;background:linear-gradient(130deg,#312e81,#1e3a8a);display:grid;place-items:center;font-size:34px;font-weight:700;color:#fff9}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.35s}.card:hover img{transform:scale(1.05)}
+.fav{position:absolute;top:9px;right:9px;background:#090b18cc;color:#fff;padding:7px}.fav.on svg{fill:#A78BFA;color:#A78BFA}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}.body h4{font-size:16px}
+.tag{font-size:11px;background:var(--up);border-radius:6px;padding:2px 8px}
+.foot{margin-top:auto;display:flex;align-items:center;gap:2px}.foot small{margin-right:auto}
+.list{grid-template-columns:1fr}.list .card{flex-direction:row}.list .thumb{width:170px;height:auto;flex:none}
+details{position:relative}summary{list-style:none;cursor:pointer;padding:8px;display:flex}
+details div{position:absolute;right:0;bottom:36px;background:var(--up);border:1px solid var(--bd);border-radius:12px;padding:5px;z-index:3;min-width:150px}details div button{width:100%;border:0}
+.empty{text-align:center;padding:40px;border:1px dashed var(--bd);border-radius:16px;color:var(--mu)}
+dialog{margin:auto;width:min(540px,94vw);max-height:90dvh;background:var(--surf);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:20px}
+dialog[open]{animation:pop .2s}@keyframes pop{from{opacity:0;transform:scale(.96)}}dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
+dialog.out{opacity:0;transform:scale(.96);transition:.18s}
+label{display:block;font-size:12px;color:var(--mu);margin:10px 0 4px}label input[type=checkbox]{width:auto}
+#toasts{position:fixed;right:20px;bottom:20px;z-index:9}
+.toast{background:var(--up);border:1px solid var(--a);border-radius:12px;padding:11px 15px;margin-top:8px;animation:in .2s;max-width:320px}
+.skel{height:230px;border-radius:18px;background:var(--card);animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.4}}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.list{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){body{padding:0}#app{border-radius:0}aside,.mini aside{position:fixed;inset:0 auto 0 0;width:250px;z-index:5;transform:translateX(-100%)}.open aside{transform:none;box-shadow:0 0 0 100vw #0008}.mini aside h4,.mini aside span{display:revert}#burger{display:inline-flex}.grid,.list{grid-template-columns:1fr}.list .card{flex-direction:column}.list .thumb{width:auto;height:135px}header{padding:10px}header .btn-label{display:none}#view{padding:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+
+/* motion */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+button,.btn{transition:transform .25s var(--ease),border-color .25s,background-color .25s,color .25s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active,.btn:active{transform:scale(.95);transition-duration:.08s}
+#app,aside,main,.box,.card,input,select,textarea{transition-timing-function:var(--ease)}
+#app,.box,input,select,textarea{transition:background-color .3s,border-color .3s,color .3s}
+aside{transition:width .38s var(--ease),transform .38s var(--ease),visibility .38s,background-color .3s;overflow-x:hidden}
+aside span,aside h4{overflow:hidden;white-space:nowrap;max-width:180px;max-height:24px;transition:max-width .38s var(--ease),max-height .38s var(--ease),margin .38s var(--ease),opacity .2s}
+.mini aside span,.mini aside h4{display:block;max-width:0;opacity:0}.mini aside h4{max-height:0;margin-block:0}.mini aside .nav{gap:0}.mini .brand{gap:0}
+.card{transition:transform .35s var(--ease),border-color .3s,box-shadow .35s var(--ease)}
+.card:hover{transform:none;box-shadow:none;border-color:var(--bd)}.card:hover img{transform:none}.thumb img{transition:transform .6s var(--ease)}
+@media(hover:hover){.card:hover{transform:translateY(-4px);border-color:#a78bfa88;box-shadow:0 16px 30px #0004}.card:hover img{transform:scale(1.05)}}
+.card:active{transform:scale(.985)}
+.in{animation:in .35s var(--ease)}
+.in .card,.in .stats .box{animation:in .45s var(--ease) backwards}
+.in .grid>:nth-child(2),.in .stats>:nth-child(2){animation-delay:.04s}.in .grid>:nth-child(3),.in .stats>:nth-child(3){animation-delay:.08s}.in .grid>:nth-child(n+4),.in .stats>:nth-child(4){animation-delay:.12s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+dialog[open]{animation:pop .32s var(--ease)}dialog[open]::backdrop{animation:fade .3s}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}}@keyframes fade{from{opacity:0}}
+dialog.out{opacity:0;transform:translateY(8px) scale(.97);transition:opacity .2s,transform .2s ease-in}
+dialog::backdrop{transition:opacity .2s}dialog.out::backdrop{opacity:0}
+details[open] div{animation:menu .22s var(--ease);transform-origin:bottom right}@keyframes menu{from{opacity:0;transform:scale(.9)}}
+.toast{animation:in .35s var(--ease);transition:opacity .25s,transform .25s}.toast.bye{opacity:0;transform:translateX(24px)}
+.fav.on svg{animation:beat .35s var(--ease)}@keyframes beat{50%{transform:scale(1.35)}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+#view{overscroll-behavior:contain}
+@media(max-width:720px){
+body:after{content:"";position:fixed;inset:0;background:#0009;z-index:4;opacity:0;pointer-events:none;transition:opacity .38s var(--ease)}
+body.open:after{opacity:1;pointer-events:auto}
+aside,.mini aside{visibility:hidden}.open aside{visibility:visible;box-shadow:none}
+.mini aside span,.mini aside h4{max-width:180px;max-height:24px;opacity:1}.mini aside h4{margin:15px 10px 4px}.mini aside .nav,.mini .brand{gap:9px}
+dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:22px 22px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+dialog[open]{animation:sheet .4s var(--ease)}@keyframes sheet{from{transform:translateY(100%)}}
+dialog.out{transform:translateY(100%);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after,::backdrop{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<aside id="side"></aside>
+<main>
+<header>
+<button class="ico" id="burger" data-act="drawer" aria-label="Menu"><i data-lucide="menu"></i></button>
+<h1 id="title"></h1>
+<button data-act="search" aria-label="Search"><i data-lucide="search"></i><span class="btn-label">Search <small>Ctrl K</small></span></button>
+<button class="ico" data-act="notes" aria-label="Notifications"><i data-lucide="bell"></i></button>
+<button class="ico" data-act="theme" aria-label="Switch theme"><i data-lucide="sun-moon"></i></button>
+<button class="ico" data-go="profile" aria-label="Profile"><i data-lucide="circle-user"></i></button>
+</header>
+<div id="view"></div>
+</main>
+</div>
+<dialog id="dlg"></dialog><div id="toasts" role="status"></div>
+<script>
+const KEY='devspace.v1', CATS=['Websites','Web Applications','Portfolio','Experiments','Tools','Games','Other'];
+const $=s=>document.querySelector(s), uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7), now=()=>new Date().toISOString();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https?:\/\//i.test(u||'')?u:'';
+const img=t=>/^(https?:\/\/|data:image\/)/i.test(t||'')?t:'';
+const icon=n=>`<i data-lucide="${n}"></i>`;
+const paint=()=>window.lucide&&lucide.createIcons();
+
+/* ---------- data ---------- */
+const demo=(name,description,category,language,status,featured)=>({id:uid(),name,description,category,language,status,featured,favorite:false,repositoryUrl:'',liveUrl:'',thumbnail:'',createdAt:now(),updatedAt:now(),lastOpenedAt:'',demo:true});
+function normalize(d){
+  d=d&&typeof d==='object'?d:{};
+  const projects=(Array.isArray(d.projects)?d.projects:[]).filter(p=>p&&p.name).map(p=>({...demo('','','Other','','Live',false),demo:false,...p,id:/^[\w-]+$/.test(p.id)?p.id:uid()}));
+  return {projects,cats:[...new Set([...CATS,...(Array.isArray(d.cats)?d.cats:[]).map(String)])],
+    set:{theme:'dark',mini:false,compact:false,mode:'grid',user:'',...d.set}};
+}
+function load(){
+  let raw=null;
+  try{raw=localStorage.getItem(KEY); if(raw)return normalize(JSON.parse(raw));}
+  catch(e){try{raw&&localStorage.setItem(KEY+'.corrupt',raw)}catch(_){} setTimeout(()=>toast('Saved data unreadable. A backup copy was kept if storage allowed.'));}
+  return normalize({});
+}
+let S=load(), page='overview', filter='All', sort='updatedAt', query='', gh={repos:[],profile:null,starred:null,busy:false,error:''};
+// add my sites once, without touching other saved projects
+if(!S.set.seeded){
+  S.projects=S.projects.filter(p=>!p.demo);
+  [['S-Dash','Shortcut dashboard with link cards, wallpaper, clock and backup.','Tools'],
+   ['Photo-Quest','Photography quiz for ISO, aperture and shutter speed.','Web Applications'],
+   ['Senar','Guitar practice: chords, lessons, metronome and tuner.','Web Applications'],
+   ['Pondok-Kecilku','','Other']].forEach(([n,d,c])=>{
+    const liveUrl=`https://ryzeeion9.github.io/${n}/`;
+    if(!S.projects.some(p=>p.liveUrl===liveUrl))S.projects.push({...demo(n,d,c,'HTML','Live',true),demo:false,liveUrl,repositoryUrl:`https://github.com/ryzeeion9/${n}`});
+  });
+  S.set.user=S.set.user||'ryzeeion9';S.set.seeded=true;
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Could not save: browser storage is full or blocked. Export your data.');return false}}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').append(t);setTimeout(()=>{t.classList.add('bye');setTimeout(()=>t.remove(),260)},3600)}
+const find=id=>S.projects.find(p=>p.id===id);
+
+/* ---------- views ---------- */
+const NAV=[['Workspace',[['overview','Overview','layout-dashboard'],['all','All projects','folder-kanban'],['categories','Categories','shapes'],['favorites','Favorites','heart'],['recent','Recently opened','history']]],
+['GitHub',[['repos','Repositories','git-fork'],['starred','Starred','star'],['profile','GitHub profile','user-round']]],
+['Personal',[['mine','My collection','library'],['archived','Archived projects','archive']]],
+['',[['settings','Settings','settings'],['help','Help and information','circle-help']]]];
+const title=()=>NAV.flatMap(g=>g[1]).find(n=>n[0]===page)[1];
+
+function card(p){
+  return `<article class="card"><div class="thumb" data-act="open" data-id="${p.id}">${esc(p.name.slice(0,2).toUpperCase())}${img(p.thumbnail)?`<img loading="lazy" alt="" src="${esc(p.thumbnail)}">`:''}
+  <button class="fav ${p.favorite?'on':''}" data-act="fav" data-id="${p.id}" aria-label="Toggle favorite">${icon('heart')}</button></div>
+  <div class="body"><div class="row"><span class="tag">${esc(p.category)}</span>${p.demo?'<span class="tag">Demo</span>':''}${p.featured?'<span class="tag">Featured</span>':''}</div>
+  <h4>${esc(p.name)}</h4><p class="mu">${esc(p.description)||'No description yet.'}</p>
+  <div class="row">${String(p.language||'').split(',').filter(Boolean).map(l=>`<span class="tag">${esc(l.trim())}</span>`).join('')}</div>
+  <div class="foot"><small>${esc(p.status)}, ${new Date(p.updatedAt).toLocaleDateString()}</small>
+  ${url(p.repositoryUrl)?`<a class="btn ico" target="_blank" rel="noopener" href="${esc(p.repositoryUrl)}" aria-label="Repository">${icon('git-fork')}</a>`:''}
+  <button class="ico" data-act="open" data-id="${p.id}" aria-label="Open website">${icon('external-link')}</button>
+  <details><summary aria-label="Actions">${icon('ellipsis')}</summary><div><button data-act="edit" data-id="${p.id}">${icon('pencil')}Edit</button><button data-act="feature" data-id="${p.id}">${icon('sparkles')}${p.featured?'Unfeature':'Feature'}</button><button class="danger" data-act="del" data-id="${p.id}">${icon('trash-2')}Delete</button></div></details></div></div></article>`;
+}
+const cards=(a,empty)=>a.length?`<div class="grid ${S.set.mode==='list'&&page!=='overview'?'list':''}">${a.map(card).join('')}</div>`:`<div class="empty">${empty}</div>`;
+const recent=()=>S.projects.filter(p=>p.lastOpenedAt).sort((a,b)=>b.lastOpenedAt.localeCompare(a.lastOpenedAt));
+function visible(){
+  return S.projects.filter(p=>(page!=='favorites'||p.favorite)&&(page!=='archived'||p.status==='Archived')&&(page!=='mine'||(!p.ghId&&!p.demo)))
+  .filter(p=>filter==='All'||(filter==='Favorites'?p.favorite:p.status===filter))
+  .filter(p=>[p.name,p.description,p.language,p.category].join(' ').toLowerCase().includes(query.toLowerCase()))
+  .sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):sort==='category'?a.category.localeCompare(b.category):String(b[sort]).localeCompare(String(a[sort])));
+}
+const opts=(a,v)=>a.map(x=>{const [k,l]=Array.isArray(x)?x:[x,x];return `<option value="${esc(k)}" ${k===v?'selected':''}>${esc(l)}</option>`}).join('');
+function gallery(){return `<div class="row" style="margin-bottom:16px"><input id="q" placeholder="Search name, description, tech, category" aria-label="Search projects" value="${esc(query)}" style="flex:1;min-width:200px">
+<select id="filter" aria-label="Filter" style="width:auto">${opts(['All','Live','Development','Archived','Favorites'],filter)}</select>
+<select id="sort" aria-label="Sort" style="width:auto">${opts([['updatedAt','Recently updated'],['createdAt','Recently added'],['name','Alphabetical'],['category','Category']],sort)}</select>
+<button data-act="mode" aria-label="Grid or list">${icon(S.set.mode==='grid'?'list':'layout-grid')}</button><button class="pri" data-act="add">${icon('plus')}Add project</button></div><div id="results">${results()}</div>`}
+const results=()=>cards(visible(),'Nothing matches here. Change the filter or add a project.');
+const ghForm=()=>`<form id="ghf" class="row"><input name="user" placeholder="GitHub username" aria-label="GitHub username" value="${esc(S.set.user)}" style="max-width:260px" required><button class="pri" ${gh.busy?'disabled':''}>${icon('refresh-cw')}${gh.busy?'Loading':'Load public data'}</button></form><p><small>Public data only, no token. GitHub allows about 60 requests per hour per IP.</small></p>${gh.error?`<div class="empty" role="alert">${esc(gh.error)}</div>`:''}`;
+const skel='<div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
+const repoCard=(r,i)=>`<div class="box"><h4>${esc(r.full_name)}</h4><p class="mu">${esc(r.description)||'No description.'}</p><p><small>${esc(r.language||'Unknown')}, ${r.stargazers_count} stars, branch ${esc(r.default_branch)}${r.fork?', fork':''}, updated ${new Date(r.updated_at).toLocaleDateString()}</small></p><div class="row" style="margin-top:10px"><a class="btn" target="_blank" rel="noopener" href="${esc(url(r.html_url))}">View</a>${S.projects.some(p=>p.ghId===r.id)?'<span class="tag">Imported</span>':`<button data-act="import" data-id="${i}">${icon('download')}Import</button>`}</div></div>`;
+
+const V={
+overview(){const f=S.projects.filter(p=>p.featured),r=recent().slice(0,4);
+ return `<h2>Welcome back.</h2><p class="mu">Your creative workspace, all in one place.</p><div class="stats">${[['folder','Total projects',S.projects.length,'Everything saved'],['globe','Live websites',S.projects.filter(p=>p.status==='Live'&&url(p.liveUrl)).length,'Live, with a URL'],['git-fork','GitHub repositories',S.projects.filter(p=>url(p.repositoryUrl)).length,'Linked to a repo'],['heart','Favorites',S.projects.filter(p=>p.favorite).length,'Bookmarked']].map(x=>`<div class="box">${icon(x[0])}<b>${x[2]}</b>${x[1]}<br><small>${x[3]}</small></div>`).join('')}</div>
+ <div class="row" style="margin-top:16px"><button class="pri" data-act="add">${icon('plus')}Add project</button><button data-go="repos">${icon('download')}Import GitHub repositories</button><button data-go="all">Browse all projects</button></div>
+ <h3>Featured projects</h3>${cards(f,'Feature a project from its action menu.')}<h3>Recently opened</h3>${history(r)}`},
+all:gallery,favorites:gallery,mine:gallery,archived:gallery,
+recent(){return `<button data-act="clearRecent">Clear history</button><h3>History</h3>${history(recent())}`},
+categories(){return `<form id="catf" class="row"><input name="cat" placeholder="New category" aria-label="New category" required maxlength="40" style="max-width:260px"><button class="pri">Create</button></form><h3>Categories</h3><div class="grid">${S.cats.map((c,i)=>{const a=S.projects.filter(p=>p.category===c);return `<div class="box">${icon('folder')}<h4>${esc(c)}</h4><small>${a.length} projects</small><p class="mu">${a.slice(0,3).map(p=>esc(p.name)).join(', ')||'Empty'}</p><div class="row" style="margin-top:9px"><button data-act="showCat" data-id="${i}">View</button>${CATS.includes(c)?'':`<button data-act="renCat" data-id="${i}">Rename</button><button class="danger" data-act="delCat" data-id="${i}">Delete</button>`}</div></div>`}).join('')}</div>`},
+repos(){return ghForm()+`<h3>Repositories</h3>`+(gh.busy?skel:gh.repos.length?`<div class="grid">${gh.repos.map(repoCard).join('')}</div>`:'<div class="empty">Load a username to list its public repositories.</div>')},
+starred(){return ghForm()+`<h3>Starred (latest 100)</h3>`+(gh.busy?skel:gh.starred?.length?`<div class="grid">${gh.starred.map(r=>`<a class="box btn" style="display:block" target="_blank" rel="noopener" href="${esc(url(r.html_url))}"><b style="font-size:15px">${esc(r.full_name)}</b><small>${esc(r.description)}</small></a>`).join('')}</div>`:'<div class="empty">No starred repositories loaded.</div>')},
+profile(){const u=gh.profile;return ghForm()+(u?`<div class="box" style="margin-top:16px"><img src="${esc(img(u.avatar_url))}" alt="" width="72" style="border-radius:50%"><h3>${esc(u.name||u.login)}</h3><p>${esc(u.bio)}</p><p class="mu">${u.public_repos} public repos, ${u.followers} followers</p><a class="btn" target="_blank" rel="noopener" href="${esc(url(u.html_url))}">Open on GitHub</a></div>`:'')},
+settings(){const s=S.set;return `<div class="box" style="max-width:520px"><h4>Appearance and layout</h4><label>Theme</label><select data-set="theme">${opts(['dark','light','system'],s.theme)}</select><label>Default project view</label><select data-set="mode">${opts(['grid','list'],s.mode)}</select><label><input type="checkbox" data-set="mini" ${s.mini?'checked':''}> Collapse sidebar</label><label><input type="checkbox" data-set="compact" ${s.compact?'checked':''}> Compact grid</label>
+<h3>GitHub</h3><p class="mu">${s.user?'Connected: '+esc(s.user):'Not connected'}</p><div class="row"><button data-act="refresh">Refresh</button><button data-act="disconnect">Disconnect</button></div>
+<h3>Data</h3><div class="row"><button data-act="export">Export JSON</button><label class="btn">Import JSON<input type="file" id="imp" accept=".json" hidden></label><button class="danger" data-act="wipe">Clear all data</button></div></div>`},
+help(){return `<div class="box" style="max-width:600px"><p>Projects are stored only in this browser. Export JSON to back them up.</p><p>Importing a repository does not create a live URL. Edit the project and enter your GitHub Pages or other deployment URL.</p><p>GitHub limits unauthenticated requests to about 60 per hour. Private repositories are not listed.</p></div>`}
+};
+function history(a){return a.length?a.map(p=>`<div class="box row" style="margin-bottom:8px">${icon('globe')}<div style="margin-right:auto"><strong>${esc(p.name)}</strong><br><small>Opened ${new Date(p.lastOpenedAt).toLocaleString()}</small></div><button data-act="open" data-id="${p.id}">Open</button></div>`).join(''):'<div class="empty">Projects you open appear here.</div>'}
+
+/* ---------- render ---------- */
+function theme(){const t=S.set.theme;document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t}
+function render(anim){
+  theme();document.body.classList.toggle('mini',S.set.mini);document.body.classList.toggle('compact',S.set.compact);
+  if(!$('#side').firstChild)$('#side').innerHTML=`<div class="brand">${icon('layers')}<span>DEVSPACE</span><button class="ico" data-act="mini" aria-label="Collapse sidebar">${icon('panel-left')}</button></div>`+NAV.map(([g,l])=>(g?`<h4>${g}</h4>`:'<div style="flex:1;min-height:14px"></div>')+l.map(([k,n,i])=>`<button class="nav ${k===page?'on':''}" data-go="${k}" title="${n}">${icon(i)}<span>${n}</span></button>`).join('')).join('')+`<button class="nav" data-go="profile" title="Profile">${icon('circle-user')}<span>${esc(S.set.user||'Guest')}</span></button>`;
+  document.querySelectorAll('#side [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===page));
+  $('#side').lastElementChild.querySelector('span').textContent=S.set.user||'Guest';
+  $('#title').textContent=title();
+  const v=$('#view');if(!anim)v.classList.remove('in');v.innerHTML=V[page]();
+  if(anim){v.classList.remove('in');void v.offsetWidth;v.classList.add('in');v.scrollTop=0}
+  paint();
+}
+function go(p){page=p;query='';filter='All';document.body.classList.remove('open');render(true)}
+
+/* ---------- dialogs ---------- */
+function modal(html){const d=$('#dlg');d.innerHTML=html;d.showModal();paint()}
+function close(){const d=$('#dlg');d.classList.add('out');setTimeout(()=>{d.close();d.classList.remove('out')},220)}
+function ask(msg,yes){modal(`<p>${esc(msg)}</p><div class="row" style="margin-top:16px"><button class="danger" id="yes">Confirm</button><button data-act="close">Cancel</button></div>`);$('#yes').onclick=()=>{close();yes()}}
+function projectForm(p){
+  const e=p||demo('','','Websites','','Development',false);
+  const field=(n,l,t='text',x='')=>`<label for="f_${n}">${l}</label><input id="f_${n}" name="${n}" type="${t}" value="${esc(e[n])}" ${x}>`;
+  modal(`<form id="pf" data-id="${p?p.id:''}"><h2 style="font-size:20px">${p?'Edit':'Add'} project</h2>${field('name','Project name','text','required')}
+  <label>Description</label><textarea name="description" rows="2">${esc(e.description)}</textarea>${field('liveUrl','Website URL (GitHub Pages or other)','url')}${field('repositoryUrl','GitHub repository URL (optional)','url')}
+  <label>Category</label><select name="category">${opts(S.cats,e.category)}</select>${field('language','Technology (comma separated)')}
+  <label>Status</label><select name="status">${opts(['Live','Development','Archived'],e.status)}</select><label>Thumbnail image</label><input type="file" name="file" accept="image/*">
+  <label><input type="checkbox" name="featured" ${e.featured?'checked':''}> Featured</label><div class="row" style="margin-top:14px"><button class="pri">Save project</button><button type="button" data-act="close">Cancel</button></div></form>`);
+}
+function shrink(file){return new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(file);i.onload=()=>{const k=Math.min(1,640/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u})}
+function searchBox(){
+  modal(`<div class="row"><input id="sq" placeholder="Search projects" aria-label="Global search" style="flex:1"><button data-act="clearSearch" aria-label="Clear">${icon('x')}</button><button data-act="close">Close</button></div><div id="sr"></div>`);
+  searchRun('');$('#sq').focus();
+}
+function searchRun(q){const a=S.projects.filter(p=>[p.name,p.description,p.language,p.category].join(' ').toLowerCase().includes(q.toLowerCase())).slice(0,8);
+  $('#sr').innerHTML=a.map(p=>`<button class="nav" data-act="open" data-id="${p.id}">${icon('arrow-up-right')}${esc(p.name)} <small>${esc(p.category)}</small></button>`).join('')||'<p class="empty">No results.</p>';paint()}
+
+/* ---------- GitHub ---------- */
+async function api(path){
+  const r=await fetch('https://api.github.com/'+path,{headers:{Accept:'application/vnd.github+json'}});
+  if(r.ok)return r.json();
+  if(r.status===404)throw Error('GitHub user not found. Check the spelling.');
+  if((r.status===403||r.status===429)&&r.headers.get('x-ratelimit-remaining')==='0')throw Error('Rate limit reached. Try after '+new Date(r.headers.get('x-ratelimit-reset')*1000).toLocaleTimeString()+'.');
+  throw Error('GitHub request failed ('+r.status+').');
+}
+async function connect(user){
+  if(gh.busy)return;
+  if(!/^[a-z\d](?:[a-z\d-]{0,38})$/i.test(user)){gh.error='Invalid username.';return render()}
+  gh={repos:[],profile:null,starred:null,busy:true,error:''};render();
+  try{
+    gh.profile=await api('users/'+user);
+    for(let n=1;;n++){const a=await api(`users/${user}/repos?per_page=100&sort=updated&page=${n}`);gh.repos.push(...a);if(a.length<100)break}
+    gh.starred=await api(`users/${user}/starred?per_page=100`);
+    S.set.user=user;
+    // link saved projects to their repos by URL, so import does not duplicate them
+    const clean=u=>String(u||'').toLowerCase().replace(/(\.git)?\/*$/,'');
+    gh.repos.forEach(r=>{const p=S.projects.find(p=>!p.ghId&&clean(p.repositoryUrl)===clean(r.html_url));if(p)p.ghId=r.id});
+    gh.repos.forEach(r=>{const p=S.projects.find(p=>p.ghId===r.id);if(p)Object.assign(p,{repositoryUrl:r.html_url,language:r.language||p.language,updatedAt:r.updated_at,stars:r.stargazers_count,defaultBranch:r.default_branch,fork:r.fork})});
+    save();toast('GitHub connected');
+  }catch(e){gh.error=e instanceof TypeError?'Network error. Check your connection.':e.message;toast(gh.error)}
+  gh.busy=false;render();
+}
+
+/* ---------- events ---------- */
+const A={
+  drawer:()=>document.body.classList.toggle('open'),
+  mini:()=>{if(innerWidth<=720)return document.body.classList.remove('open');S.set.mini=!S.set.mini;save();render()},
+  theme:()=>{const f=()=>{S.set.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save();render()};document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches?document.startViewTransition(f):f()},
+  notes:()=>modal(`<h3>Notifications</h3><p class="mu">${gh.error?esc(gh.error):'No new notifications.'}</p><button data-act="close">Close</button>`),
+  search:searchBox,close,add:()=>projectForm(),edit:id=>projectForm(find(id)),
+  clearSearch:()=>{$('#sq').value='';searchRun('');$('#sq').focus()},
+  open:id=>{const p=find(id);if(!url(p.liveUrl)){toast('No live URL yet. Add one here.');if($('#dlg').open)$('#dlg').close();return projectForm(p)}
+    window.open(p.liveUrl,'_blank','noopener');p.lastOpenedAt=now();save();if($('#dlg').open)close();render()},
+  fav:id=>{const p=find(id);p.favorite=!p.favorite;save();render()},
+  feature:id=>{const p=find(id);p.featured=!p.featured;save();render()},
+  del:id=>ask('Delete this project?',()=>{S.projects=S.projects.filter(p=>p.id!==id);save();render();toast('Project deleted')}),
+  mode:()=>{S.set.mode=S.set.mode==='grid'?'list':'grid';save();render()},
+  clearRecent:()=>ask('Clear recently opened history?',()=>{S.projects.forEach(p=>p.lastOpenedAt='');save();render()}),
+  showCat:i=>{const c=S.cats[i];go('all');query=c;render()},
+  renCat:i=>{const old=S.cats[i];modal(`<form id="renf" data-id="${i}"><label>Rename category</label><input name="cat" value="${esc(old)}" required maxlength="40"><div class="row" style="margin-top:12px"><button class="pri">Rename</button><button type="button" data-act="close">Cancel</button></div></form>`)},
+  delCat:i=>ask('Delete category? Its projects move to Other.',()=>{const c=S.cats[i];S.projects.forEach(p=>{if(p.category===c)p.category='Other'});S.cats.splice(i,1);save();render()}),
+  import:i=>{const r=gh.repos[i];if(S.projects.some(p=>p.ghId===r.id))return;const p={...demo(r.name,r.description||'','Other',r.language||'',r.archived?'Archived':'Development',false),demo:false,ghId:r.id,repositoryUrl:r.html_url,updatedAt:r.updated_at,stars:r.stargazers_count,defaultBranch:r.default_branch,fork:r.fork};S.projects.push(p);save();render();toast('Repository imported');projectForm(p)},
+  refresh:()=>S.set.user?(go('repos'),connect(S.set.user)):toast('No username connected'),
+  disconnect:()=>ask('Disconnect GitHub? Imported projects stay.',()=>{S.set.user='';gh={repos:[],profile:null,starred:null,busy:false,error:''};save();render()}),
+  export:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='devspace.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},
+  wipe:()=>ask('Erase all dashboard data? This cannot be undone.',()=>{S=normalize({set:{seeded:true}});gh={repos:[],profile:null,starred:null,busy:false,error:''};save();go('overview')})
+};
+document.addEventListener('click',e=>{
+  document.querySelectorAll('details[open]').forEach(d=>{if(!d.contains(e.target))d.open=false});
+  if(document.body.classList.contains('open')&&!e.target.closest('aside,#burger'))document.body.classList.remove('open');
+  const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
+  const b=e.target.closest('[data-act]');if(b)A[b.dataset.act](b.dataset.id);
+});
+let timer;
+document.addEventListener('input',e=>{const {id,value}=e.target;if(id==='q'||id==='sq'){clearTimeout(timer);timer=setTimeout(()=>{if(id==='sq')return $('#sq')&&searchRun(value);query=value;if($('#results')){$('#results').innerHTML=results();paint()}},150)}});
+document.addEventListener('change',async e=>{const t=e.target;
+  if(t.id==='filter'||t.id==='sort'){t.id==='filter'?filter=t.value:sort=t.value;render()}
+  if(t.dataset.set){S.set[t.dataset.set]=t.type==='checkbox'?t.checked:t.value;save();render()}
+  if(t.id==='imp'&&t.files[0]){try{const d=JSON.parse(await t.files[0].text());if(!Array.isArray(d.projects))throw 0;ask('Replace current data with this file?',()=>{S=normalize(d);save();render();toast('Data imported')})}catch{toast('Not a valid DEVSPACE JSON file.')}t.value=''}
+});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));
+  if(f.id==='ghf')return connect(d.user.trim());
+  if(f.id==='catf'||f.id==='renf'){const c=d.cat.trim();if(!c||S.cats.includes(c))return toast('Name is empty or already used.');
+    if(f.id==='renf'){const old=S.cats[f.dataset.id];S.projects.forEach(p=>{if(p.category===old)p.category=c});S.cats[f.dataset.id]=c;close()}else S.cats.push(c);save();return render()}
+  if(f.id==='pf'){
+    for(const k of ['liveUrl','repositoryUrl'])if(d[k]&&!url(d[k]))return toast('URLs must start with http:// or https://');
+    if(!d.name.trim())return toast('Enter a project name.');
+    const btn=f.querySelector('.pri');btn.disabled=true;
+    const file=d.file;delete d.file;d.featured=!!d.featured;
+    if(file&&file.size)try{d.thumbnail=await shrink(file)}catch{btn.disabled=false;return toast('Could not read that image.')}
+    const old=find(f.dataset.id);
+    if(old)Object.assign(old,d,{updatedAt:now(),demo:false});else S.projects.push({...demo('','','Other','','Live',false),...d,demo:false});
+    if(save())toast(old?'Project updated':'Project saved');close();render();
+  }
+});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!$('#dlg').open)searchBox()}});
+$('#dlg').addEventListener('cancel',e=>{e.preventDefault();close()});
+// swipe left to close the mobile drawer
+let sx=0;
+$('#side').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+$('#side').addEventListener('touchend',e=>{if(sx-e.changedTouches[0].clientX>60)document.body.classList.remove('open')},{passive:true});
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',theme);
+render(true);
+</script>
+</body>
+</html>
